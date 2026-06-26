@@ -12,16 +12,18 @@
          match="dcx:equipmentList/dcx:equipment/*
            | dcx:statementList/dcx:statement/*
            | dcx:settingList/dcx:setting/*
-           | dcx:measurementConfigList/dcx:measurementConfig/*"
-         use="concat(generate-id(ancestor::*[self::dcx:equipmentList or self::dcx:statementList or self::dcx:settingList or self::dcx:measurementConfigList][1]), '|', local-name())"/>
+           | dcx:measurementConfigList/dcx:measurementConfig/*
+           | dcx:quantityUnitDefList/dcx:quantityUnitDef/*"
+         use="concat(generate-id(ancestor::*[self::dcx:equipmentList or self::dcx:statementList or self::dcx:settingList or self::dcx:measurementConfigList or self::dcx:quantityUnitDefList][1]), '|', local-name())"/>
 
     <!-- Group table-item attributes by local-name within supported list sections. -->
     <xsl:key name="kExtraAttribute"
        match="dcx:equipmentList/dcx:equipment/@*
          | dcx:statementList/dcx:statement/@*
          | dcx:settingList/dcx:setting/@*
-         | dcx:measurementConfigList/dcx:measurementConfig/@*"
-         use="concat(generate-id(ancestor::*[self::dcx:equipmentList or self::dcx:statementList or self::dcx:settingList or self::dcx:measurementConfigList][1]), '|', local-name())"/>
+         | dcx:measurementConfigList/dcx:measurementConfig/@*
+         | dcx:quantityUnitDefList/dcx:quantityUnitDef/@*"
+         use="concat(generate-id(ancestor::*[self::dcx:equipmentList or self::dcx:statementList or self::dcx:settingList or self::dcx:measurementConfigList or self::dcx:quantityUnitDefList][1]), '|', local-name())"/>
 
     <xsl:key name="kLang" match="@lang" use="."/>
 
@@ -180,7 +182,7 @@
   <!-- Canonical list container id for key scoping across all supported sections. -->
   <xsl:template name="list-id">
     <xsl:param name="node"/>
-    <xsl:value-of select="generate-id($node/ancestor-or-self::*[self::dcx:equipmentList or self::dcx:statementList or self::dcx:settingList or self::dcx:measurementConfigList][1])"/>
+    <xsl:value-of select="generate-id($node/ancestor-or-self::*[self::dcx:equipmentList or self::dcx:statementList or self::dcx:settingList or self::dcx:measurementConfigList or self::dcx:quantityUnitDefList][1])"/>
   </xsl:template>
 
   <xsl:template name="render-embedded-image">
@@ -889,6 +891,7 @@
         <xsl:apply-templates select="/dcx:digitalCalibrationExchange/dcx:statementList"/>
         <xsl:apply-templates select="/dcx:digitalCalibrationExchange/dcx:settingList"/>
         <xsl:apply-templates select="/dcx:digitalCalibrationExchange/dcx:measurementConfigList"/>
+        <xsl:apply-templates select="/dcx:digitalCalibrationExchange/dcx:quantityUnitDefList"/>
         <xsl:apply-templates select="/dcx:digitalCalibrationExchange/dcx:measurementResultList"/>
         <xsl:apply-templates select="/dcx:digitalCalibrationExchange/dcx:embeddedFileList"/>
       </body>
@@ -924,6 +927,14 @@
       <xsl:with-param name="listNode" select="."/>
       <xsl:with-param name="itemNodes" select="dcx:measurementConfig"/>
       <xsl:with-param name="fallbackTitle" select="'Measurement Configurations'"/>
+    </xsl:call-template>
+  </xsl:template>
+
+  <xsl:template match="dcx:quantityUnitDefList">
+    <xsl:call-template name="render-list-table">
+      <xsl:with-param name="listNode" select="."/>
+      <xsl:with-param name="itemNodes" select="dcx:quantityUnitDef"/>
+      <xsl:with-param name="fallbackTitle" select="'Quantity and Unit Definitions'"/>
     </xsl:call-template>
   </xsl:template>
 
@@ -1211,6 +1222,14 @@
                       </xsl:otherwise>
                     </xsl:choose>
                   </span>
+                  <xsl:if test="normalize-space(@quantityUnitDefRef)">
+                    <span class="col-meta">
+                      <xsl:text>quantityUnitDefRef=</xsl:text>
+                      <xsl:call-template name="render-linked-value">
+                        <xsl:with-param name="value" select="@quantityUnitDefRef"/>
+                      </xsl:call-template>
+                    </span>
+                  </xsl:if>
                 </th>
               </xsl:for-each>
             </tr>
