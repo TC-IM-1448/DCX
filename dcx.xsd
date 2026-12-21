@@ -232,6 +232,14 @@
     <xs:complexType name="digitalCalibrationExchangeType">
         <xs:annotation>
             <xs:documentation>
+                DCX - Digital Calibration Exchange.
+
+                This is the root element that encapsulates all primary sections of the schema, including administrative data, equipment list, measurement configurations, and results.
+                It serves as the central structure for organizing and referencing all components within a DCX document.
+
+                It provides a standardized format for exchanging measurement and calibration data between different systems and organizations.
+
+                It ensures consistency and interoperability by defining a clear structure and relationships between different elements within the DCX schema.
             </xs:documentation>
         </xs:annotation>
         <xs:sequence>
