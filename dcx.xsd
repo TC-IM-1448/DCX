@@ -54,8 +54,8 @@
         <xs:selector xpath="dcx:statementList/dcx:statement"/>
         <xs:field xpath="@id"/>
     </xs:key>
-    <xs:key name="PKmeasurementConfig">
-        <xs:selector xpath="dcx:measurementConfigList/dcx:measurementConfig"/>
+    <xs:key name="PKactivity">
+        <xs:selector xpath="dcx:activityList/dcx:activity"/>
         <xs:field xpath="@id"/>
     </xs:key>
     <xs:key name="PKmeasurementSeries">
@@ -74,7 +74,7 @@
                 Ensure that the @statementRef attribute of the dcx:accreditation element points to the @id of a dcx:statement.
             </xs:documentation>
         </xs:annotation>
-        <xs:selector xpath="dcx:administrativeData/dcx:accreditation"/>
+        <xs:selector xpath="dcx:coverData/dcx:accreditation"/>
         <xs:field xpath="@statementRef"/>
     </xs:keyref><!--tested-->
     <!--           Conformity summary-->
@@ -84,7 +84,7 @@
                 Ensure that the @value attribute of the dcx:decisionRuleRef element in the dcx:conformitySummary points to the @id of a dcx:statement.
             </xs:documentation>
         </xs:annotation>
-        <xs:selector xpath="dcx:administrativeData/dcx:conformitySummary"/>
+        <xs:selector xpath="dcx:coverData/dcx:conformitySummary"/>
         <xs:field xpath="dcx:decisionRuleRef/@value"/>
     </xs:keyref><!--tested-->
 
@@ -118,27 +118,27 @@
     </xs:keyref>
 
 
-    <!--     measurementConfig     -->
-         <!--This unforunately does not work because dcx:devForMeasRefs and dcx:statementRefs are of type xs:IDREFS (i.e. space separated list of xs:IDREF)-->
-    <!--xs:keyref name="measConfig2equip" refer="dcx:PKstatement">
+    <!--     activity     -->
+         <!--This unforunately does not work because dcx:itemUnderTestRefs and dcx:statementRefs are of type xs:IDREFS (i.e. space separated list of xs:IDREF)-->
+    <!--xs:keyref name="activity2equip" refer="dcx:PKstatement">
         <xs:annotation><xs:documentation></xs:documentation></xs:annotation>
-        <xs:selector xpath="dcx:measurementConfigList/dcx:measurementConfig/dcx:devForMeasRefs"/>
+        <xs:selector xpath="dcx:activityList/dcx:activity/dcx:itemUnderTestRefs"/>
         <xs:field xpath="."/>
     </xs:keyref-->
-    <!--xs:keyref name="measConfig2statetment" refer="dcx:PKstatement">
-        <xs:selector xpath="dcx:measurementConfigList/dcx:measurementConfig/dcx:statementRefs"/>
+    <!--xs:keyref name="activity2statetment" refer="dcx:PKstatement">
+        <xs:selector xpath="dcx:activityList/dcx:activity/dcx:statementRefs"/>
         <xs:field xpath="."/>
     </xs:keyref-->
 
     <!-- table  -->
-    <xs:keyref name="table2measConfig" refer="dcx:PKmeasurementConfig">
+    <xs:keyref name="table2activity" refer="dcx:PKactivity">
         <xs:annotation>
             <xs:documentation>
-                Ensure that the @measurementConfigRef of a dcx:calibrationResult element (or other type of result table) points to the @id of a dcx:measurementConfig.
+                Ensure that the @activityRef of a dcx:calibrationResult element (or other type of result table) points to the @id of a dcx:activity.
             </xs:documentation>
         </xs:annotation>
         <xs:selector xpath="dcx:measurementResultList/*"/>
-        <xs:field xpath="@measurementConfigRef"/> <!--tested-->
+        <xs:field xpath="@activityRef"/> <!--tested-->
     </xs:keyref>
     <xs:keyref name="tableConformity2statement" refer="dcx:PKstatement">
         <xs:annotation>
@@ -160,7 +160,7 @@
     <xs:keyref name="exceptionRefColumn2statement" refer="dcx:PKstatement">
         <xs:annotation>
             <xs:documentation>
-                Ensure that the row content of a dcx:column with dataCategory dcx:exceptionRef points to the @id of a dcx:statement.
+                Ensure that the row content of a dcx:column with columnProperty dcx:exceptionRef points to the @id of a dcx:statement.
             </xs:documentation>
         </xs:annotation>
         <xs:selector xpath="dcx:measurementResultList/*/dcx:column/dcx:exceptionRef/dcx:row"/>
@@ -169,7 +169,7 @@
     <xs:keyref name="accExceptionRefColumn2statement" refer="dcx:PKstatement">
         <xs:annotation>
             <xs:documentation>
-                Ensure that the row content of a dcx:column with dataCategory dcx:accreditationExceptionRef points to the @id of a dcx:statement.
+                Ensure that the row content of a dcx:column with columnProperty dcx:accreditationExceptionRef points to the @id of a dcx:statement.
             </xs:documentation>
         </xs:annotation>
         <xs:selector xpath="dcx:measurementResultList/*/dcx:column/dcx:accreditationExceptionRef/dcx:row"/>
@@ -178,7 +178,7 @@
     <xs:keyref name="decisionRuleRefColumn2statement" refer="dcx:PKstatement">
         <xs:annotation>
             <xs:documentation>
-                Ensure that the row content of a dcx:column with dataCategory dcx:decisionRuleRef points to the @id of a dcx:statement.
+                Ensure that the row content of a dcx:column with columnProperty dcx:decisionRuleRef points to the @id of a dcx:statement.
             </xs:documentation>
         </xs:annotation>
         <xs:selector xpath="dcx:measurementResultList/*/dcx:column/dcx:decisionRuleRef/dcx:row"/>
@@ -187,7 +187,7 @@
     <xs:keyref name="commentRefColumn2statement" refer="dcx:PKstatement">
         <xs:annotation>
             <xs:documentation>
-                Ensure that the row content of a dcx:column with dataCategory dcx:commentRef points to the @id of a dcx:statement.
+                Ensure that the row content of a dcx:column with columnProperty dcx:commentRef points to the @id of a dcx:statement.
             </xs:documentation>
         </xs:annotation>
         <xs:selector xpath="dcx:measurementResultList/*/dcx:column/dcx:commentRef/dcx:row"/>
@@ -196,7 +196,7 @@
     <xs:keyref name="attentionRefColumn2statement" refer="dcx:PKstatement">
         <xs:annotation>
             <xs:documentation>
-                Ensure that the row content of a dcx:column with dataCategory dcx:attentionRef points to the @id of a dcx:statement.
+                Ensure that the row content of a dcx:column with columnProperty dcx:attentionRef points to the @id of a dcx:statement.
             </xs:documentation>
         </xs:annotation>
         <xs:selector xpath="dcx:measurementResultList/*/dcx:column/dcx:attentionRef/dcx:row"/>
@@ -205,7 +205,7 @@
     <xs:keyref name="usedReferenceRefColumn2equipment" refer="dcx:PKequipment">
         <xs:annotation>
             <xs:documentation>
-                Ensure that the row content of a dcx:column with dataCategory dcx:usedReferenceRef points to the @id of a dcx:equipment.
+                Ensure that the row content of a dcx:column with columnProperty dcx:usedReferenceRef points to the @id of a dcx:equipment.
             </xs:documentation>
         </xs:annotation>
         <xs:selector xpath="dcx:measurementResultList/*/dcx:column/dcx:usedReferenceRef/dcx:row"/>
@@ -214,7 +214,7 @@
     <xs:keyref name="measurementSeriesRefColumn2measurementSeries" refer="dcx:PKmeasurementSeries">
         <xs:annotation>
             <xs:documentation>
-                Ensure that the row content of a dcx:column with dataCategory dcx:measurementSeriesRef points to the @tableId of a dcx:measurementSeries.
+                Ensure that the row content of a dcx:column with columnProperty dcx:measurementSeriesRef points to the @tableId of a dcx:measurementSeries.
             </xs:documentation>
         </xs:annotation>
         <xs:selector xpath="dcx:measurementResultList/*/dcx:column/dcx:measurementSeriesRef/dcx:row"/>
@@ -245,15 +245,15 @@
         <xs:sequence>
             <xs:element name="title" type="dcx:transactionContentFieldType"/> 
             <xs:element name="subtitle" type="dcx:fieldType" minOccurs="0" maxOccurs="unbounded"/>
-            <xs:element name="administrativeData" type="dcx:administrativeDataType"/>
+            <xs:element name="coverData" type="dcx:coverDataType"/>
             <xs:element name="statementList" type="dcx:statementListType" minOccurs="0"/>
             <xs:element name="equipmentList" type="dcx:equipmentListType"/>
             <xs:element name="settingList" type="dcx:settingListType" minOccurs="0"/>
-            <xs:element name="measurementConfigList" type="dcx:measurementConfigListType"/>
+            <xs:element name="activityList" type="dcx:activityListType"/>
             <xs:element name="measurementResultList" type="dcx:measurementResultListType" maxOccurs="unbounded" minOccurs="0">
                 <xs:unique name="calibrationResult">
                     <xs:selector xpath="dcx:calibrationResult"/>
-                    <xs:field xpath="@measurementConfigRef"/>
+                    <xs:field xpath="@activityRef"/>
                     <!--xs:field xpath="@serviceCategory"/>
                     <xs:field xpath="@customServiceCategory"/-->
                 </xs:unique>
@@ -322,19 +322,19 @@
 
 
 <!--    ============================================================
-                 ADMINISTRATIVE DATA
+                 COVER DATA
         ============================================================ -->
 
-    <xs:complexType name="administrativeDataType">
+    <xs:complexType name="coverDataType">
         <xs:annotation>
             <xs:documentation>
-                The element administrativeData contains all essential administrative information about the calibration.
+                The element coverData contains administrative information covering the entire document.
                 The entries in this area are basically the same and regulated in all DCCs.
             </xs:documentation>
         </xs:annotation>
         <xs:sequence>
             <xs:element name="heading" type="dcx:stringWithLangType" minOccurs="0" maxOccurs="unbounded"/>
-            <xs:element name="coreData" type="dcx:coreDataType"/>
+            <xs:element name="documentData" type="dcx:documentDataType"/>
             <xs:element name="dcxSoftware" type="dcx:dcxSoftwareType" minOccurs="0"/> 
             <xs:element name="accreditation" type="dcx:accreditationType" minOccurs="0"/>
             <xs:element name="conformitySummary" type="dcx:conformitySummaryType" minOccurs="0"/> 
@@ -354,9 +354,9 @@
         </xs:sequence>
     </xs:complexType>
 
-    <!--    ================= coreData ================================= -->
+    <!--    ================= documentData ================================= -->
     
-    <xs:complexType name="coreDataType">
+    <xs:complexType name="documentDataType">
         <xs:annotation>
             <xs:documentation>
                 Important metadata for the DCC containing the global unique identifier and other identifications.
@@ -857,7 +857,7 @@
         <xs:annotation>
             <xs:documentation>
                 The name attribute of the column element in the contactColumnHeadings element must be one of the following values. 
-                These values correspond to the fields that can be used in the contact and location elements in the administrativeData section. 
+                These values correspond to the fields that can be used in the contact and location elements in the coverData section. 
                 The column headings are intended to provide human readable descriptions of the content of the fields in the contact and location elements.
             </xs:documentation>
         </xs:annotation>
@@ -1187,7 +1187,8 @@
 
     <xs:simpleType name="equipmentCategoryType">
 		<xs:restriction base="xs:string">
-			<xs:enumeration value="deviceForMeasurement"/> <!-- is used in VIM3 -->
+			<xs:enumeration value="itemUnderTest"/> 
+			<xs:enumeration value="referenceEquipment"/> 
 			<xs:enumeration value="transferDevice"/> <!-- is used in VIM3 -->
 			<xs:enumeration value="referenceStandard"/> <!-- is used in VIM3, or Etalon -->
 			<xs:enumeration value="referenceMaterial"/> <!-- is used in VIM3 -->
@@ -1337,17 +1338,17 @@
                       MEASUREMENT CONFIGURATION 
     ============================================================ --> 
 
-    <xs:complexType name="measurementConfigListType">
+    <xs:complexType name="activityListType">
         <xs:annotation>
             <xs:documentation>
-                This type is a tabular of elements of measurementConfigType. For each field in the measurementConfigType a common columnHeading can be given here.
+                This type is a tabular of elements of activityType. For each field in the activityType a common columnHeading can be given here.
             </xs:documentation>
         </xs:annotation>
         <xs:sequence>
             <xs:element name="heading" type="dcx:stringWithLangType" minOccurs="0" maxOccurs="unbounded"/>
-            <xs:element name="measurementConfig" type="dcx:measurementConfigType" maxOccurs="unbounded"/>
-            <xs:element name="columnHeadings" type="dcx:measurementConfigColumnHeadingsType" minOccurs="0">
-                <xs:unique name="uniqueMeasurementConfigsColumnHeadings">
+            <xs:element name="activity" type="dcx:activityType" maxOccurs="unbounded"/>
+            <xs:element name="columnHeadings" type="dcx:activityColumnHeadingsType" minOccurs="0">
+                <xs:unique name="uniqueActivitiesColumnHeadings">
                     <xs:selector xpath="dcx:column"/>
                     <xs:field xpath="@name"/>
                 </xs:unique>
@@ -1356,7 +1357,7 @@
         </xs:sequence>
     </xs:complexType>
 
-    <xs:complexType name="measurementConfigType">
+    <xs:complexType name="activityType">
         <xs:annotation>
             <xs:documentation>
                 Set of one or more measuring instruments and often other
@@ -1366,19 +1367,19 @@
                 DCC it is a list of references to elements of
                 measuringInstrumentType and instrumentSettingType. Each table in
                 the measurementResults section must refer to exactly one
-                element of measurementConfigType.
+                element of activityType.
 
-                The measuringConfigType is a list of simple fields without field headings.
-                A number of measurementConfigs can be organized as rows in a tabular with columnHeadings defined by the measuringConfigListType.
+                The activityType is a list of simple fields without field headings.
+                A number of activitys can be organized as rows in a tabular with columnHeadings defined by the activityListType.
                 Each row may have a descriptive heading and body in multiple languages.
             </xs:documentation>
         </xs:annotation>
         <xs:sequence>
             <xs:element name="heading" type="dcx:stringWithLangType" minOccurs="0" maxOccurs="unbounded"/>
-            <xs:element name="devForMeasRefs" type="xs:IDREFS"/>
-            <xs:element name="devForMeasSettingRefs" type="xs:IDREFS" minOccurs="0"/>
-            <xs:element name="referenceStandardRefs" type="xs:IDREFS" minOccurs="0"/>
-            <xs:element name="referenceStandardSettingRefs" type="xs:IDREFS" minOccurs="0"/>
+            <xs:element name="itemUnderTestRefs" type="xs:IDREFS"/>
+            <xs:element name="itemUnderTestSettingRefs" type="xs:IDREFS" minOccurs="0"/>
+            <xs:element name="referenceEquipmentRefs" type="xs:IDREFS" minOccurs="0"/>
+            <xs:element name="referenceEquipmentSettingRefs" type="xs:IDREFS" minOccurs="0"/>
             <xs:element name="statementRefs" type="xs:IDREFS" minOccurs="0"/>
             <xs:element name="locationRefs" type="xs:IDREFS" minOccurs="0"/>
             <xs:element name="operationalStatus" type="dcx:operationalStatusType" minOccurs="0" maxOccurs="1"/>
@@ -1390,7 +1391,7 @@
     <xs:simpleType name="operationalStatusType">
         <xs:annotation>
             <xs:documentation>
-                This can be used to provide information about the process status ("as found"/"as left") at the point in time under which the measurement configuration was at the time of measurement, which can be relevant for the interpretation of the measurement results.
+                This can be used to provide information about the process status ("as found"/"as left") at the point in time under which the measurement activity was at the time of measurement, which can be relevant for the interpretation of the measurement results.
             </xs:documentation>
         </xs:annotation>
 		<xs:restriction base="xs:string">
@@ -1401,10 +1402,10 @@
 		</xs:restriction>
 	</xs:simpleType>
 
-    <xs:complexType name="measurementConfigColumnHeadingsType">
+    <xs:complexType name="activityColumnHeadingsType">
         <xs:annotation>
             <xs:documentation>
-                This type is intended to provide a common columnHeading for each of the fields in the measurementConfig elements. The name attribute of the column element must be one of the following values, which correspond to the fields that can be used in the measurementConfig elements in the measurement configuration. The column headings are intended to provide human readable descriptions of the content of the fields in the measurementConfig elements.
+                This type is intended to provide a common columnHeading for each of the fields in the activity elements. The name attribute of the column element must be one of the following values, which correspond to the fields that can be used in the activity elements in the measurement activity. The column headings are intended to provide human readable descriptions of the content of the fields in the activity elements.
             </xs:documentation>
         </xs:annotation>
         <xs:sequence>
@@ -1413,9 +1414,9 @@
                     <xs:sequence>
                         <xs:element name="heading" type="dcx:stringWithLangType" minOccurs="1" maxOccurs="unbounded"/>
                     </xs:sequence>
-                    <xs:attribute name="name" type="dcx:measurementConfigColumnHeadingNamesType" use="required"/>
+                    <xs:attribute name="name" type="dcx:activityColumnHeadingNamesType" use="required"/>
                 </xs:complexType>
-                <xs:unique name="uniqueLanguageMeasurementConfig">
+                <xs:unique name="uniqueLanguageActivity">
                     <xs:selector xpath="dcx:heading"/>
                     <xs:field xpath="@lang"/>
                 </xs:unique>
@@ -1423,19 +1424,19 @@
         </xs:sequence>
     </xs:complexType>
 
-    <xs:simpleType name="measurementConfigColumnHeadingNamesType">
+    <xs:simpleType name="activityColumnHeadingNamesType">
         <xs:annotation>
             <xs:documentation>
-                This type defines the valid names for column headings in the measurementConfigColumnHeadings element. The values correspond to the fields that can be used in the measurementConfigType elements in the measurementConfigListType. The column headings are intended to provide human readable descriptions of the content of the fields in the measurementConfigType elements.
+                This type defines the valid names for column headings in the activityColumnHeadings element. The values correspond to the fields that can be used in the activityType elements in the activityListType. The column headings are intended to provide human readable descriptions of the content of the fields in the activityType elements.
             </xs:documentation>
         </xs:annotation>
             <xs:restriction base="xs:string">
                 <xs:enumeration value="@id" /> 
                 <xs:enumeration value="heading" /> 
-                <xs:enumeration value="devForMeasRefs" /> 
-                <xs:enumeration value="devForMeasSettingRefs" /> 
-                <xs:enumeration value="referenceStandardRefs" /> 
-                <xs:enumeration value="referenceStandardSettingRefs" /> 
+                <xs:enumeration value="itemUnderTestRefs" /> 
+                <xs:enumeration value="itemUnderTestSettingRefs" /> 
+                <xs:enumeration value="referenceEquipmentRefs" /> 
+                <xs:enumeration value="referenceEquipmentSettingRefs" /> 
                 <xs:enumeration value="statementRefs" />
                 <xs:enumeration value="locationRefs" />
                 <xs:enumeration value="operationalStatus" /> 
@@ -1603,7 +1604,7 @@
             <!-- <xs:element name="embeddedFileRef" type="xs:IDREF" minOccurs="0" maxOccurs="unbounded"/> -->
         </xs:sequence>
 		<xs:attribute name="tableId" type="xs:ID" use="required"/>
-		<xs:attribute name="measurementConfigRef" type="xs:IDREF" use="required"/>
+		<xs:attribute name="activityRef" type="xs:IDREF" use="required"/>
 		<xs:attribute name="serviceCategory" type="xs:string" use="optional"/>
 		<xs:attribute name="statementRefs" type="xs:IDREFS" use="optional"/>		
         <xs:attribute name="embeddedFileRefs" type="xs:IDREFS" use="optional" />
@@ -1630,7 +1631,7 @@
     <xs:complexType name="measurementResultListType">
         <xs:annotation>
         <xs:documentation>
-            Measurement results consist of a number of tables containing the calibration results with reference to relevant measuring configurations, references used, and applicable statements.
+            Measurement results consist of a number of tables containing the calibration results with reference to relevant measuring activities, references used, and applicable statements.
         </xs:documentation>
         </xs:annotation>
         <xs:sequence>
@@ -1646,12 +1647,11 @@
                 </xs:complexType>
                 <xs:unique name="column">
                     <xs:selector xpath="dcx:column"/>
-                    <xs:field xpath="@scope"/>
+                    <xs:field xpath="@dataCategory"/>
                     <xs:field xpath="@quantity"/>
                     <xs:field xpath="@unit"/>
-                    <xs:field xpath="@dataCategoryRef"/>
-					<xs:field xpath="@quantityUnitDefRef"/>
-                    <xs:field xpath="*/@dataCategory"/>
+		    <xs:field xpath="@quantityUnitDefRef"/>
+                    <xs:field xpath="*/@columnProperty"/>
                 </xs:unique>
             </xs:element>
             <xs:element name="dataFittingResult"  maxOccurs="unbounded" minOccurs="0">
@@ -1664,12 +1664,11 @@
                 </xs:complexType>
                 <xs:unique name="dataFittingColumn">
                     <xs:selector xpath="dcx:column"/>
-                    <xs:field xpath="@scope"/>
+                    <xs:field xpath="@dataCategory"/>
                     <xs:field xpath="@quantity"/>
                     <xs:field xpath="@unit"/>
-                    <xs:field xpath="@dataCategoryRef"/>
 					<xs:field xpath="@quantityUnitDefRef"/>
-                    <xs:field xpath="*/@dataCategory"/>
+                    <xs:field xpath="*/@columnProperty"/>
                 </xs:unique>
             </xs:element>
             <xs:element name="calibrationCurve"  maxOccurs="unbounded" minOccurs="0">
@@ -1682,12 +1681,11 @@
                 </xs:complexType>
                 <xs:unique name="calibrationCurveColumn">
                     <xs:selector xpath="dcx:column"/>
-                    <xs:field xpath="@scope"/>
+                    <xs:field xpath="@dataCategory"/>
                     <xs:field xpath="@quantity"/>
                     <xs:field xpath="@unit"/>
-                    <xs:field xpath="@dataCategoryRef"/>
 					<xs:field xpath="@quantityUnitDefRef"/>
-                    <xs:field xpath="*/@dataCategory"/>
+                    <xs:field xpath="*/@columnProperty"/>
                 </xs:unique>
             </xs:element>
             <xs:element name="measurementSeries" maxOccurs="unbounded" minOccurs="0">
@@ -1700,12 +1698,11 @@
                 </xs:complexType>
                 <xs:unique name="measSerDataColumn">
                     <xs:selector xpath="dcx:column"/>
-                    <xs:field xpath="@scope"/>
+                    <xs:field xpath="@dataCategory"/>
                     <xs:field xpath="@quantity"/>
                     <xs:field xpath="@unit"/>
-                    <xs:field xpath="@dataCategoryRef"/>
                     <xs:field xpath="@quantityUnitDefRef"/>
-                    <xs:field xpath="*/@dataCategory"/>
+                    <xs:field xpath="*/@columnProperty"/>
                 </xs:unique>
             </xs:element>
         </xs:sequence>
@@ -1731,13 +1728,13 @@
                 </xs:unique>
             </xs:element-->
             <xs:choice>
-                <xs:element name="value" type="dcx:valueType" />  <!-- used for measured quantities -->
+                <xs:element name="valueNumeric" type="dcx:valueNumericType" />  <!-- used for measured quantities -->
                 <xs:element name="targetValue" type="dcx:targetValueType"/> <!-- used for predefined calibration points, typically agreed with the client before calibration -->
                 <xs:element name="expandedUncertainty"  type="dcx:expandedUncertaintyType"/> 
                 <xs:element name="statStd" type="dcx:statStdType" /> 
                 <xs:element name="statMin" type="dcx:statMinType" /> 
                 <xs:element name="statMax" type="dcx:statMaxType" /> 
-                <xs:element name="correction" type="dcx:correctionType" />   <!-- used together with the bias scope to express a correction for bias for material measures.-->
+                <xs:element name="correction" type="dcx:correctionType" />   <!-- used together with the dataCategory itemIndicationBias to express a correction for bias for material measures.-->
                 <xs:element name="conformity" type="dcx:conformityType"/>   <!-- used for pass/fail assessment of the calibration. Typically used in conjunction with a meta data column referring to a statement with description of the assessment basis. --> 
                 <xs:element name="correlation" type="dcx:correlationType" /> 
                 <xs:element name="rowTag" type="dcx:rowTagType" /> 
@@ -1761,12 +1758,10 @@
                 <xs:element name="hysteresis" type="dcx:hysteresisType" />
                 <xs:element name="instrumentResolution" type="dcx:instrumentResolutionType" />
                 <xs:element name="calibrationFactor" type="dcx:calibrationFactorType"/>
-                <xs:element name="relativeToIndicationValue" type="dcx:relativeToIndicationValueType" />
                 <xs:element name="other" type="dcx:otherType" />  
             </xs:choice>
         </xs:sequence>
-        <xs:attribute name="scope" type="dcx:scopeType" use="required"/>
-        <xs:attribute name="dataCategoryRef" type="dcx:dataCategoryType" use="required"/>
+        <xs:attribute name="dataCategory" type="dcx:dataCategoryType" use="required"/>
         <xs:attribute name="quantity" type="dcx:quantityType" use="required"/>
         <xs:attribute name="unit" type="dcx:unitType" use="required"/>
 		<!-- <xs:attribute name="quantityUnitDefRef" type="xs:IDREF" use="optional" default="NULL"/> -->
@@ -1774,10 +1769,10 @@
     </xs:complexType>
 
     
-    <xs:simpleType name="scopeType">
+    <xs:simpleType name="dataCategoryType">
         <xs:annotation>
             <xs:documentation>
-                The scopeType is restricting the scope attribute of the columnType.
+                The dataCategoryType is restricting the dataCategory attribute of the columnType.
                 For data columns the attribute is used to describe the data.. 
                 For meta data columns the attribute is used to match the data column(s) that is enriched with the meta data. 
 				
@@ -1787,64 +1782,27 @@
 								E.g. the calibration result (bias of the item and its uncertainty.)
 				* environment: Influence conditions measured in the environment . E.g. laboratory temperature, pressure etc...
 				* Other      : the content may be specified in the column name in human readable form.
-				* '-'        : Used for meta data columns to refer to all scopes
+				* '-'        : Used for meta data columns to refer to all dataCategories
             </xs:documentation>
         </xs:annotation>
 		<xs:restriction base="xs:string">
-			<xs:enumeration value="reference" /> 
-			<xs:enumeration value="indication" /> 
-			<xs:enumeration value="bias" /> 
+			<xs:enumeration value="referenceMeasurement" /> 
+			<xs:enumeration value="referenceTarget" /> 
+			<xs:enumeration value="itemIndication" /> 
+			<xs:enumeration value="itemInstrumentalBias" /> 
+			<xs:enumeration value="itemCorrectionAddend" /> 
+			<xs:enumeration value="itemCorrectionFactor" /> 
+			<xs:enumeration value="itemRepeatability" /> 
+			<xs:enumeration value="itemHysteresis" /> 
+			<xs:enumeration value="clientLabel" /> 
 			<xs:enumeration value="environment" /> 
-			<xs:enumeration value="modelIn" /> 
-			<xs:enumeration value="modelOut" /> 
-			<xs:enumeration value="Other" />  
+			<xs:enumeration value="calibCurveItem" /> 
+			<xs:enumeration value="calibCurveReference" /> 
+			<xs:enumeration value="calibCurveModelParameter" />  
 			<xs:enumeration value="-" />  
 		</xs:restriction>
     </xs:simpleType>
 
-    <xs:simpleType name="dataCategoryType">
-        <xs:annotation>
-            <xs:documentation>
-                The dataCategoryType is restricting the name of the dataCategoryRef attribute of the dcx:columnType. 
-                The allowed names corresponds to the allowed dataCategories within the xs:choice operator of the xsd:columnType.
-            </xs:documentation>
-        </xs:annotation>
-		<xs:restriction base="xs:string">
-			<xs:enumeration value="-" /> <!-- used for meta data columns to match data columns with any dataCategory -->
-			<xs:enumeration value="value" />  <!-- used for measured quantities -->
-			<xs:enumeration value="targetValue" /> <!-- used for predefined calibration points, typically agreed with the client before calibration -->
-			<xs:enumeration value="expandedUncertainty" /> 
-			<xs:enumeration value="statStd" /> 
-			<xs:enumeration value="statMax" /> 
-			<xs:enumeration value="statMin" /> 
-			<xs:enumeration value="correction" />   <!-- used together with the bias scope to express a correction for bias for material measures.-->
-			<xs:enumeration value="conformity" />   <!-- used for pass/fail assessment of the calibration. Typically used in conjunction with a meta data column referring to a statement with description of the assessment basis. --> 
-			<xs:enumeration value="correlation" /> 
-			<xs:enumeration value="rowTag" /> 
-			<xs:enumeration value="usedReferenceRef" />
-			<xs:enumeration value="methodRef" />
-			<xs:enumeration value="exceptionRef" /> 
-			<xs:enumeration value="traceabilityRef" /> 
-			<xs:enumeration value="attentionRef" /> 
-			<xs:enumeration value="commentRef" /> 
-			<xs:enumeration value="decisionRuleRef" /> 
-			<xs:enumeration value="accreditationExceptionRef" /> 
-			<xs:enumeration value="normRef" /> 
-			<xs:enumeration value="measurementSeriesRef" /> 
-			<xs:enumeration value="uncertaintyCoverageFactor_k" />
-			<xs:enumeration value="uncertaintyCoverageProbability" />
-			<xs:enumeration value="toleranceLimitLower" />
-			<xs:enumeration value="toleranceLimitUpper" />
-			<xs:enumeration value="acceptanceLimitLower" />
-			<xs:enumeration value="acceptanceLimitUpper" />
-			<xs:enumeration value="approachToTarget" />
-            <xs:enumeration value="instrumentResolution"/>
-            <xs:enumeration value="hysteresis"/>
-            <xs:enumeration value="calibrationFactor"/>
-            <xs:enumeration value="relativeToIndicationValue"/>
-			<xs:enumeration value="other" />  <!--the content may be specified in the column name in human readable form -->
-		</xs:restriction>
-    </xs:simpleType>
 
     <!-- dcx:quantityType is located at the end of the schema-file due to length.  -->
     
@@ -1876,19 +1834,18 @@
 
     <!-- =============== ELEMENT TYPES for the xs:choice options within columnType  ==================== -->
 
-    <xs:complexType name="valueType">
+    <xs:complexType name="valueNumericType">
         <xs:annotation>
             <xs:documentation>
-                Used with scope= "reference" to report the best estimate of a value of a quantity using the reference standard equipment.
-                Used with scope= "indication" to report the instrument indication value of the device for measurement. The indication may be a single reading or the best estimate (average) based on a number of readings.
-                Used with scope= "bias" to report the value of instrumental bias. I.e. (reference standard value - instrument indication value).
-                For a given quantity and scope, columns of valueType may be stated multiple times with different unit attributes.
-                Used exclusively with dataCategoryRef="value".
+                Used with dataCategory= "referenceMeasurement" to report the best estimate of a value of a quantity using the reference standard equipment.
+                Used with dataCategory= "itemIndication" to report the instrument indication value of the device for measurement. The indication may be a single reading or the best estimate (average) based on a number of readings.
+                Used with dataCategory= "itemInstrumentalBias" to report the value of instrumental bias. I.e. (reference standard value - instrument indication value).
+                For a given quantity and dataCategory, columns of valueType may be stated multiple times with different unit attributes.
             </xs:documentation>
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="value"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="value"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -1901,7 +1858,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="targetValue"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="targetValue"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -1915,7 +1872,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="expandedUncertainty"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="expandedUncertainty"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -1929,7 +1886,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="correlation"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="correlation"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -1937,12 +1894,12 @@
     <xs:complexType name="correctionType">
         <xs:annotation>
             <xs:documentation>
-                correctionType is used together with the bias scope to express a correction for bias for material measures. The correction value is typically calculated as the difference between the measurement result and a reference value, e.g. the nominal value of an artefact or the display value of an active instrument.
+                correctionType is used together with the dataCategory "itmeInstrumentalBias" to express a correction for bias for material measures. The correction value is typically calculated as the difference between the measurement result and a reference value, e.g. the nominal value of an artefact or the display value of an active instrument.
             </xs:documentation>
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="correction"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="correction"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -1956,7 +1913,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="statStd"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="statStd"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -1969,7 +1926,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="statMin"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="statMin"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -1982,7 +1939,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="statMax"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="statMax"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2005,7 +1962,7 @@
                 </xs:complexType>
             </xs:element>
         </xs:sequence>
-        <xs:attribute name="dataCategory" type="xs:string" fixed="conformity"/>
+        <xs:attribute name="columnProperty" type="xs:string" fixed="conformity"/>
     </xs:complexType>
 
  
@@ -2017,7 +1974,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:stringDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="rowTag"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="rowTag"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2026,12 +1983,12 @@
     <xs:complexType name="usedReferenceRefType">
         <xs:annotation>
             <xs:documentation>
-                Can be used to specify which reference standard was used for measuremensts of each row. The reference standard can be specified in the dcx:equipmentList (using category: referenceStandard) and linked to the row by its id.
+                Can be used to specify which reference standard was used for measuremensts of each row. The reference standard can be specified in the dcx:equipmentList (using category: referenceEquipment) and linked to the row by its id.
             </xs:documentation>
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:refDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="usedReferenceRef"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="usedReferenceRef"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2044,7 +2001,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:refDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="methodRef"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="methodRef"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2057,7 +2014,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:refDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="exceptionRefType"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="exceptionRefType"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2071,7 +2028,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:refDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="traceabilityRef"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="traceabilityRef"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2084,7 +2041,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:refDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="attentionRef"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="attentionRef"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2097,7 +2054,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:refDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="commentRef"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="commentRef"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2110,7 +2067,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:refDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="decisionRuleRef"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="decisionRuleRef"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2123,7 +2080,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:refDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="accreditationExceptionRef"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="accreditationExceptionRef"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2131,12 +2088,12 @@
     <xs:complexType name="normRefType">
         <xs:annotation>
             <xs:documentation>
-                Can be used to specify which specific standards are used for each measurement row. The reference standards can be specified in the dcx:statement (using category: referenceStandard) and linked to the row by its id.
+                Can be used to specify which specific standards are used for each measurement row. The reference standards can be specified in a dcx:statement and linked to the row by the statements id.
             </xs:documentation>
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:refDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="normRef"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="normRef"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2149,7 +2106,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:refDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="measurementSeriesRef"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="measurementSeriesRef"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2162,7 +2119,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="uncertaintyCoverageFactor_k"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="uncertaintyCoverageFactor_k"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2175,7 +2132,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="uncertaintyCoverageProbability"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="uncertaintyCoverageProbability"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2188,7 +2145,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="toleranceLimitLower"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="toleranceLimitLower"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2201,7 +2158,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="toleranceLimitUpper"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="toleranceLimitUpper"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2214,7 +2171,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="acceptanceLimitLower"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="acceptanceLimitLower"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2228,7 +2185,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="acceptanceLimitUpper"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="acceptanceLimitUpper"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2254,7 +2211,7 @@
                 </xs:complexType>
             </xs:element>
         </xs:sequence>
-        <xs:attribute name="dataCategory" type="xs:string" fixed="approachToTarget"/>
+        <xs:attribute name="columnProperty" type="xs:string" fixed="approachToTarget"/>
     </xs:complexType>
     
     <xs:complexType name="instrumentResolutionType">
@@ -2265,7 +2222,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="instrumentResolution"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="instrumentResolution"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2274,12 +2231,12 @@
     <xs:complexType name="hysteresisType">
         <xs:annotation>
             <xs:documentation>
-                Use with scope="indication" to report the difference between the indication of a quantity as measured from below or from above.
+                Use with dataCategory="itemIndication" to report the difference between the indication of a quantity as measured from below or from above.
             </xs:documentation>
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="hysteresis"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="hysteresis"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2287,28 +2244,12 @@
     <xs:complexType name="calibrationFactorType">
         <xs:annotation>
             <xs:documentation>
-                Used with scope="bias" to report the ratio between the reference standard value and the instrument indication value (i.e. (reference standard value) / (instrument indication value) )
+                Used with dataCategory="itemInstrumentalBias" to report the ratio between the reference standard value and the instrument indication value (i.e. (reference standard value) / (instrument indication value) )
             </xs:documentation>
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="calibrationFactor"/>
-            </xs:extension>
-        </xs:complexContent>
-    </xs:complexType>
-
-
-    <xs:complexType name="relativeToIndicationValueType">
-        <xs:annotation>
-            <xs:documentation>
-                Used with scope="bias" to report the relative value of the instrumental bias (i.e. (reference standard value - instrument indication value)/(instrument indication value) )
-                Used with scope="bias" ( or "indication") and dataCategoryRef="expandedUncertainty" to report relative uncertainties.
-                Used with scope="indication" (or "bias") and an appropriate dataCategoryRef to report on relative hysteresis, relative resolution, relative repeatability, relativeToleranceLimit, relative correction ...etc.
-            </xs:documentation>
-        </xs:annotation>
-        <xs:complexContent>
-            <xs:extension base='dcx:realDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="relativeToIndicationValue"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="calibrationFactor"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
@@ -2323,7 +2264,7 @@
         </xs:annotation>
         <xs:complexContent>
             <xs:extension base='dcx:stringDataType'>
-                <xs:attribute name="dataCategory" type="xs:string" fixed="other"/>
+                <xs:attribute name="columnProperty" type="xs:string" fixed="other"/>
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
