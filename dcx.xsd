@@ -234,7 +234,7 @@
             <xs:documentation>
                 DCX - Digital Calibration Exchange.
 
-                This is the root element that encapsulates all primary sections of the schema, including administrative data, equipment list, measurement configurations, and results.
+                This is the type definition for the root element (dcx:digitalCalibrationExchange) that encapsulates all primary sections of the schema, including administrative data, equipment list, measurement configurations, and results.
                 It serves as the central structure for organizing and referencing all components within a DCX document.
 
                 It provides a standardized format for exchanging measurement and calibration data between different systems and organizations.
@@ -365,17 +365,19 @@
         </xs:annotation>
         <xs:sequence>
             <xs:element name="heading" type="dcx:stringWithLangType" minOccurs="0" maxOccurs="unbounded"/>
+            <!-- Correspondance identifiers for the document (unique identifiers and client task identifiers) -->
             <xs:element name="uniqueDocumentIdentifier" type="dcx:stringFieldType"/> 
             <xs:element name="clientTaskIdentifier" type="dcx:stringFieldType" minOccurs="0"/> 
             <xs:element name="uniqueTemplateIdentifier" type="dcx:stringFieldType" minOccurs="0"/> 
-            <xs:element name="devicesForMeasurement" type="dcx:idrefsFieldType"/> 
+            <xs:element name="devicesForMeasurement" type="dcx:idrefsFieldType"/> <!-- remove (it is simply the list of client equipment -->
             <xs:element name="issueDate" type="dcx:dateFieldType"/> 
+            <!-- Delivery schedule -->
             <xs:element name="beginPerformanceDate" type="dcx:dateFieldType" minOccurs="0"/>
             <xs:element name="endPerformanceDate" type="dcx:dateFieldType"/> 
             <xs:element name="equipmentReceiptDate" type="dcx:dateFieldType" minOccurs="0"/>
             <xs:element name="equipmentReturnDate" type="dcx:dateFieldType" minOccurs="0"/>
-            <xs:element name="performanceLocation" type="dcx:performanceLocationFieldType"/> 
-            <xs:element name="requestedLanguages" type="dcx:stringISO639FieldType" minOccurs="0"/> 
+            <xs:element name="performanceLocation" type="dcx:performanceLocationFieldType"/>
+            <xs:element name="requestedLanguages" type="dcx:stringISO639FieldType" minOccurs="0"/>  <!-- basic requirements + accreditationRequestLevel + conformityAssessmentRequested + ...  -->
         </xs:sequence>
     </xs:complexType>
 
